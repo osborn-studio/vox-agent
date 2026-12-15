@@ -28,7 +28,7 @@
       "bytes": 1285133
     }
   },
-  "runnerSHA256": "d2b1f78d7e54872b78f1e3c6df0999d76354449ce5d6d993fb85682ac505556f",
+  "runnerSHA256": "0d2b1d54684a74eac120e23d0a423d94d1510065e65f5e16b2a7862b114a8208",
   "targets": {
     "package.template.json": "mobile/voxagent-companion/package.json",
     "package-lock.template.json": "mobile/voxagent-companion/package-lock.json"
@@ -38,5 +38,5 @@
     "protected workflow review",
     "branch-specific review and budget-eligible final CI"
   ],
-  "preparerSHA256": "11d27f44ceda873f870f67f09cc08a0b7700bdbb0de5060a22ec14ce8ff6f6dc"
+  "preparerSHA256": "22bd920db571884a79afe6ffe87db7ce97ad0e67cb3c3a24334cb2326cb5c35e"
 }

@@ -10,5 +10,5 @@ if(hash(fs.readFileSync(contract))!=='8dace77e63dc6948ab0b0062fd8ae0d1308c053edf
 const app=path.join(repo,'mobile/voxagent-companion');
 if(hash(fs.readFileSync(path.join(app,'package.json')))!=='96ff38d01ae841dac5e5152c74f1d69eb4d9e22c943eb4255a7fddb54dde1ad0')throw Error('Install package contract mismatch');
 const {verify}=require(moduleFile);
-console.log(verify(app,path.join(repo,'security/mobile-candidate/frozen-manifest.json'),'f39d7ea35feab6cf0581b890e8628b60aa822dd74624e73149c19a5436e802b8'));
+console.log(verify(app,path.join(repo,'security/mobile-candidate/frozen-manifest.json'),'a88736312ca9a425c84290546174bfa7e4601290915cb42bff78f5d1a23f4b91'));
 console.log('Canonical installation provenance verified; historical installer unchanged; security behavior requires the separate complete gate');
