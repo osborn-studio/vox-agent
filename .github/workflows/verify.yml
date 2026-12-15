@@ -119,7 +119,7 @@ jobs:
           npm run build --workspace apps/web-console
 
   mobile-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: mobile/voxagent-companion
@@ -145,11 +145,11 @@ jobs:
         run: |
           sha256sum --check <<'PINS'
           30e090a3b656c05ab42028bffd941532fe3b811c145e3afd6fa84a2a5a5ae7de  scripts/prepare_mobile_ci_inputs.py
-          11d27f44ceda873f870f67f09cc08a0b7700bdbb0de5060a22ec14ce8ff6f6dc  scripts/prepare_mobile_delivery_fixture.py
+          22bd920db571884a79afe6ffe87db7ce97ad0e67cb3c3a24334cb2326cb5c35e  scripts/prepare_mobile_delivery_fixture.py
           05fdbf710d235143229ec4afabaa912d5580fcd5ca0c27a89f1cc3d30a692a3a  scripts/verify_mobile_canonical_ci.py
-          bc8f14afecea4a95b7650d02f2b2635d43c9c4b74e45d8cfd15ca3165fb966d9  scripts/verify_mobile_delivery_install.cjs
+          f30d4696842224692cce2ea66b4301f7bd20a99bc0ef2e6469a416317ea1bafa  scripts/verify_mobile_delivery_install.cjs
           e3e0e6cdecbbc3e9e4b56d5f910e7867cea56f629f895772aa8370952e24438a  security/mobile-candidate/provenance.cjs
-          4b4dd16bb132123523e4cea0b306cb3bd824e8d98f4d13c03ff7edb7b9512dab  security/mobile-candidate/safety-verifiers.json
+          ad17130e47e36428e5ee545061b6e17e2876f229a570a5a844359c7870e57450  security/mobile-candidate/safety-verifiers.json
           PINS
 
       - name: Test canonical report acceptance and refusal
@@ -180,7 +180,7 @@ jobs:
         working-directory: .
         run: >-
           python3 scripts/prepare_mobile_ci_inputs.py
-          --table-sha256 4b4dd16bb132123523e4cea0b306cb3bd824e8d98f4d13c03ff7edb7b9512dab
+          --table-sha256 ad17130e47e36428e5ee545061b6e17e2876f229a570a5a844359c7870e57450
           --output build/qualified-mobile-inputs
 
       - name: Prepare exact committed target-layout fixture
@@ -198,7 +198,7 @@ jobs:
         working-directory: .
         run: >-
           python3 scripts/verify_mobile_canonical_ci.py
-          --runner-sha256 d2b1f78d7e54872b78f1e3c6df0999d76354449ce5d6d993fb85682ac505556f
+          --runner-sha256 0d2b1d54684a74eac120e23d0a423d94d1510065e65f5e16b2a7862b114a8208
           --node-bin "$(command -v node)"
           --app-root build/qualified-mobile-delivery/mobile/voxagent-companion
           --upstream-dir build/qualified-mobile-inputs
@@ -238,9 +238,9 @@ jobs:
     env:
       CARGO_AUDIT_URL: https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.22.2/cargo-audit-x86_64-unknown-linux-gnu-v0.22.2.tgz
       CARGO_AUDIT_SHA256: ab28a1bdb54db4d5d8ad5981cf1f959410370b3d28250dbd35f6a44248620e39
-      # RustSec advisory-db commit of 2026-11-02; the policy's 14-day age gate
-      # requires a refresh before 2026-11-16. Keep in sync with security/rust-audit-policy.json.
-      RUSTSEC_ADVISORY_DB_COMMIT: 263a4d951a0867d4bddc29dddd6d59427c78f9a7
+      # RustSec advisory-db commit of 2026-12-15; the policy's 14-day age gate
+      # requires a refresh by 2026-12-29. Keep in sync with security/rust-audit-policy.json.
+      RUSTSEC_ADVISORY_DB_COMMIT: e6a4960f44887d97ef7978baf51dbfcb12c89ef2
     steps:
       - uses: actions/checkout@v7
         with:
